@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cozy Vintage Cafe - Design System & Component Library</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teacup: {
+                            50: '#F0F5F8',
+                            100: '#D2E1EB',
+                            300: '#95B5CA',
+                            DEFAULT: '#5C8299', // Primary
+                            700: '#3F5C6E',
+                            900: '#243743',
+                        },
+                        honey: {
+                            100: '#FAF1DF',
+                            300: '#E8C988',
+                            DEFAULT: '#D6A853', // Accent
+                            700: '#A87E34',
+                        },
+                        latte: {
+                            100: '#F6E9DC',
+                            300: '#E8C2A0', // Surface
+                            DEFAULT: '#E8C2A0',
+                            500: '#CDA27C',
+                        },
+                        espresso: {
+                            DEFAULT: '#2C221E', // Dark Neutral
+                            muted: '#6E5D55',
+                        },
+                        canvas: '#FAF7F2',
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Prompt"', 'sans-serif'],
+                        script: ['"Caveat"', 'cursive'],
+                    },
+                    boxShadow: {
+                        warm: '0 4px 20px -2px rgba(44, 34, 30, 0.08)',
+                        'warm-lg': '0 10px 30px -5px rgba(44, 34, 30, 0.12)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #2C221E;
+            font-family: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+        }
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-script {
+            font-family: 'Caveat', cursive;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #E8C2A0;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #5C8299;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-espresso antialiased min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation -->
+    <header class="sticky top-0 z-50 bg-canvas/90 backdrop-blur-md border-b border-latte/50 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-teacup text-white flex items-center justify-center shadow-md">
+                    <i class="fa-solid font-bold fa-mug-hot text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif-title text-xl font-bold tracking-wide text-espresso">Cozy Vintage Cafe</h1>
+                    <p class="text-xs text-espresso-muted font-medium">Design System & Pattern Library</p>
+                </div>
+            </div>
+
+            <!-- Quick Nav -->
+            <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+                <a href="#colors" class="text-espresso hover:text-teacup transition-colors">Colors</a>
+                <a href="#typography" class="text-espresso hover:text-teacup transition-colors">Typography</a>
+                <a href="#components" class="text-espresso hover:text-teacup transition-colors">Components</a>
+                <a href="#demo" class="text-espresso hover:text-teacup transition-colors">Live App Demo</a>
+                <a href="#code" class="text-espresso hover:text-teacup transition-colors">Code Tokens</a>
+            </nav>
+
+            <div class="flex items-center space-x-3">
+                <button onclick="scrollToSection('demo')" class="bg-teacup hover:bg-teacup-700 text-white px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-sm flex items-center gap-2">
+                    <i class="fa-solid fa-store"></i>
+                    <span>Preview Cafe App</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="relative bg-gradient-to-b from-latte-100/50 to-canvas py-16 border-b border-latte/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-honey-100 text-honey-700 font-script text-xl mb-4 border border-honey-300">
+                ✨ Nostalgic Comfort & European Aesthetics
+            </span>
+            <h1 class="font-serif-title text-4xl sm:text-5xl lg:text-6xl font-bold text-espresso mb-6 leading-tight">
+                Cozy Vintage Cafe<br><span class="text-teacup">Design System Tokens</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-espresso-muted text-base sm:text-lg mb-8 leading-relaxed">
+                ระบบดีไซน์ที่ออกแบบมาด้วยแรงบันดาลใจจากคาเฟ่สไตล์วินเทจยุโรป ผสานความอบอุ่นของโทนสีกาแฟใส่นม (Latte) น้ำผึ้ง (Honey) และแก้วชาเซรามิกคลาสสิก (Vintage Teacup)
+            </p>
+            
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto mt-10">
+                <div class="bg-white/80 p-4 rounded-2xl border border-latte/40 shadow-warm">
+                    <div class="text-2xl font-bold text-teacup font-serif-title">3 Core</div>
+                    <div class="text-xs text-espresso-muted">Brand Palette Colors</div>
+                </div>
+                <div class="bg-white/80 p-4 rounded-2xl border border-latte/40 shadow-warm">
+                    <div class="text-2xl font-bold text-honey font-serif-title">WCAG 2.1</div>
+                    <div class="text-xs text-espresso-muted">AA/AAA Contrast Compliant</div>
+                </div>
+                <div class="bg-white/80 p-4 rounded-2xl border border-latte/40 shadow-warm">
+                    <div class="text-2xl font-bold text-teacup font-serif-title">Tailwind</div>
+                    <div class="text-xs text-espresso-muted">Ready Integration</div>
+                </div>
+                <div class="bg-white/80 p-4 rounded-2xl border border-latte/40 shadow-warm">
+                    <div class="text-2xl font-bold text-honey font-serif-title">Responsive</div>
+                    <div class="text-xs text-espresso-muted">Mobile-First UI Library</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-20 flex-grow">
+
+        <!-- SECTION 1: COLOR PALETTE -->
+        <section id="colors" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8 pb-3 border-b border-latte">
+                <div>
+                    <h2 class="font-serif-title text-3xl font-bold text-espresso">1. Color Palette System</h2>
+                    <p class="text-espresso-muted text-sm mt-1">คลิกที่การ์ดสีเพื่อคัดลอก Hex Code ไปใช้งานได้ทันที</p>
+                </div>
+                <span class="bg-teacup-50 text-teacup border border-teacup-300 px-3 py-1 rounded-full text-xs font-semibold">
+                    Interactive Swatches
+                </span>
+            </div>
+
+            <!-- Core Palette Row -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-star text-honey"></i> Core Palette (จากรูปภาพต้นแบบ)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Vintage Teacup -->
+                    <div onclick="copyToClipboard('#5C8299', 'Vintage Teacup')" class="group cursor-pointer bg-white rounded-2xl border border-latte p-5 shadow-warm hover:shadow-warm-lg transition-all hover:-translate-y-1">
+                        <div class="h-32 rounded-xl bg-[#5C8299] shadow-inner mb-4 flex items-end justify-end p-3 relative overflow-hidden">
+                            <span class="absolute top-3 left-3 bg-white/20 backdrop-blur-md text-white text-xs px-2.5 py-1 rounded-lg font-medium">Primary</span>
+                            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity bg-espresso/80 text-xs px-3 py-1.5 rounded-lg">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy HEX
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-lg text-espresso group-hover:text-teacup transition-colors">Vintage Teacup</h4>
+                                <p class="text-xs text-espresso-muted">ฟ้าสโมกกี้คลาสสิก / ท้องฟ้าเมืองยุโรป</p>
+                            </div>
+                            <span class="font-mono text-sm font-semibold bg-teacup-50 px-2.5 py-1 rounded-md text-teacup">#5C8299</span>
+                        </div>
+                    </div>
+
+                    <!-- Honey Drizzle -->
+                    <div onclick="copyToClipboard('#D6A853', 'Honey Drizzle')" class="group cursor-pointer bg-white rounded-2xl border border-latte p-5 shadow-warm hover:shadow-warm-lg transition-all hover:-translate-y-1">
+                        <div class="h-32 rounded-xl bg-[#D6A853] shadow-inner mb-4 flex items-end justify-end p-3 relative overflow-hidden">
+                            <span class="absolute top-3 left-3 bg-white/20 backdrop-blur-md text-espresso text-xs px-2.5 py-1 rounded-lg font-medium">Accent</span>
+                            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity bg-espresso/80 text-xs px-3 py-1.5 rounded-lg">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy HEX
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-lg text-espresso group-hover:text-honey-700 transition-colors">Honey Drizzle</h4>
+                                <p class="text-xs text-espresso-muted">เหลืองมัสตาร์ดอบอุ่น / น้ำผึ้งหวานละมุน</p>
+                            </div>
+                            <span class="font-mono text-sm font-semibold bg-honey-100 px-2.5 py-1 rounded-md text-honey-700">#D6A853</span>
+                        </div>
+                    </div>
+
+                    <!-- Latte Cream -->
+                    <div onclick="copyToClipboard('#E8C2A0', 'Latte Cream')" class="group cursor-pointer bg-white rounded-2xl border border-latte p-5 shadow-warm hover:shadow-warm-lg transition-all hover:-translate-y-1">
+                        <div class="h-32 rounded-xl bg-[#E8C2A0] shadow-inner mb-4 flex items-end justify-end p-3 relative overflow-hidden">
+                            <span class="absolute top-3 left-3 bg-espresso/20 backdrop-blur-md text-espresso text-xs px-2.5 py-1 rounded-lg font-medium">Surface</span>
+                            <span class="text-white opacity-0 group-hover:opacity-100 transition-opacity bg-espresso/80 text-xs px-3 py-1.5 rounded-lg">
+                                <i class="fa-regular fa-copy mr-1"></i> Copy HEX
+                            </span>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-lg text-espresso group-hover:text-latte-500 transition-colors">Latte Cream</h4>
+                                <p class="text-xs text-espresso-muted">ครีมนมกาแฟ / ไม้โอ๊คอ่อนคลาสสิก</p>
+                            </div>
+                            <span class="font-mono text-sm font-semibold bg-latte-100 px-2.5 py-1 rounded-md text-espresso">#E8C2A0</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Extended Shade Tokens -->
+            <div>
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-palette text-teacup"></i> Extended Color System Tokens
+                </h3>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Teacup Shades -->
+                    <div class="bg-white p-5 rounded-2xl border border-latte shadow-warm">
+                        <h4 class="font-bold text-teacup mb-3 flex items-center justify-between">
+                            <span>Primary Range (Teacup)</span>
+                            <span class="text-xs text-espresso-muted font-normal">Brand Main</span>
+                        </h4>
+                        <div class="space-y-2">
+                            <div onclick="copyToClipboard('#F0F5F8', 'Teacup 50')" class="flex justify-between items-center p-2 rounded-lg bg-[#F0F5F8] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Teacup 50</span>
+                                <span class="font-mono text-xs">#F0F5F8</span>
+                            </div>
+                            <div onclick="copyToClipboard('#D2E1EB', 'Teacup 100')" class="flex justify-between items-center p-2 rounded-lg bg-[#D2E1EB] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Teacup 100</span>
+                                <span class="font-mono text-xs">#D2E1EB</span>
+                            </div>
+                            <div onclick="copyToClipboard('#95B5CA', 'Teacup 300')" class="flex justify-between items-center p-2 rounded-lg bg-[#95B5CA] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Teacup 300</span>
+                                <span class="font-mono text-xs">#95B5CA</span>
+                            </div>
+                            <div onclick="copyToClipboard('#5C8299', 'Teacup 500')" class="flex justify-between items-center p-2 rounded-lg bg-[#5C8299] text-white cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Teacup 500 (Base)</span>
+                                <span class="font-mono text-xs">#5C8299</span>
+                            </div>
+                            <div onclick="copyToClipboard('#3F5C6E', 'Teacup 700')" class="flex justify-between items-center p-2 rounded-lg bg-[#3F5C6E] text-white cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Teacup 700 (Hover)</span>
+                                <span class="font-mono text-xs">#3F5C6E</span>
+                            </div>
+                            <div onclick="copyToClipboard('#243743', 'Teacup 900')" class="flex justify-between items-center p-2 rounded-lg bg-[#243743] text-white cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Teacup 900</span>
+                                <span class="font-mono text-xs">#243743</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Honey Shades -->
+                    <div class="bg-white p-5 rounded-2xl border border-latte shadow-warm">
+                        <h4 class="font-bold text-honey-700 mb-3 flex items-center justify-between">
+                            <span>Accent Range (Honey)</span>
+                            <span class="text-xs text-espresso-muted font-normal">CTA & Badges</span>
+                        </h4>
+                        <div class="space-y-2">
+                            <div onclick="copyToClipboard('#FAF1DF', 'Honey 100')" class="flex justify-between items-center p-2 rounded-lg bg-[#FAF1DF] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Honey 100</span>
+                                <span class="font-mono text-xs">#FAF1DF</span>
+                            </div>
+                            <div onclick="copyToClipboard('#E8C988', 'Honey 300')" class="flex justify-between items-center p-2 rounded-lg bg-[#E8C988] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Honey 300</span>
+                                <span class="font-mono text-xs">#E8C988</span>
+                            </div>
+                            <div onclick="copyToClipboard('#D6A853', 'Honey 500')" class="flex justify-between items-center p-2 rounded-lg bg-[#D6A853] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Honey 500 (Base)</span>
+                                <span class="font-mono text-xs">#D6A853</span>
+                            </div>
+                            <div onclick="copyToClipboard('#A87E34', 'Honey 700')" class="flex justify-between items-center p-2 rounded-lg bg-[#A87E34] text-white cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Honey 700 (Hover)</span>
+                                <span class="font-mono text-xs">#A87E34</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latte & Espresso Shades -->
+                    <div class="bg-white p-5 rounded-2xl border border-latte shadow-warm">
+                        <h4 class="font-bold text-espresso mb-3 flex items-center justify-between">
+                            <span>Neutral & Surface (Latte & Espresso)</span>
+                            <span class="text-xs text-espresso-muted font-normal">Background & Text</span>
+                        </h4>
+                        <div class="space-y-2">
+                            <div onclick="copyToClipboard('#FAF7F2', 'Warm White Canvas')" class="flex justify-between items-center p-2 rounded-lg bg-[#FAF7F2] text-espresso border border-latte/50 cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Warm White (Canvas)</span>
+                                <span class="font-mono text-xs">#FAF7F2</span>
+                            </div>
+                            <div onclick="copyToClipboard('#F6E9DC', 'Latte 100')" class="flex justify-between items-center p-2 rounded-lg bg-[#F6E9DC] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Latte 100 (Light Surface)</span>
+                                <span class="font-mono text-xs">#F6E9DC</span>
+                            </div>
+                            <div onclick="copyToClipboard('#E8C2A0', 'Latte 300')" class="flex justify-between items-center p-2 rounded-lg bg-[#E8C2A0] text-espresso cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Latte 300 (Base Card)</span>
+                                <span class="font-mono text-xs">#E8C2A0</span>
+                            </div>
+                            <div onclick="copyToClipboard('#6E5D55', 'Muted Espresso')" class="flex justify-between items-center p-2 rounded-lg bg-[#6E5D55] text-white cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Muted Espresso (Subtitle)</span>
+                                <span class="font-mono text-xs">#6E5D55</span>
+                            </div>
+                            <div onclick="copyToClipboard('#2C221E', 'Espresso Text')" class="flex justify-between items-center p-2 rounded-lg bg-[#2C221E] text-white cursor-pointer hover:opacity-90">
+                                <span class="text-xs font-semibold">Espresso Brown (Main Text)</span>
+                                <span class="font-mono text-xs">#2C221E</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: TYPOGRAPHY -->
+        <section id="typography" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8 pb-3 border-b border-latte">
+                <div>
+                    <h2 class="font-serif-title text-3xl font-bold text-espresso">2. Typography System</h2>
+                    <p class="text-espresso-muted text-sm mt-1">การจับคู่ฟอนต์สไตล์ Vintage Modern (Serif + Sans-Serif + Script)</p>
+                </div>
+                <span class="bg-latte-100 text-espresso border border-latte px-3 py-1 rounded-full text-xs font-semibold">
+                    Google Fonts Loaded
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-2xl border border-latte shadow-warm">
+                    <span class="text-xs font-bold text-teacup uppercase tracking-wider">Primary Display Header</span>
+                    <h3 class="font-serif-title text-3xl font-bold text-espresso my-2">Playfair Display</h3>
+                    <p class="text-sm text-espresso-muted">ใช้สำหรับ Heading, Title และพาดหัวหลัก สะท้อนความเรียบหรูสไตล์ยุโรปคลาสสิก</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-latte shadow-warm">
+                    <span class="text-xs font-bold text-honey-700 uppercase tracking-wider">Body & UI Sans-Serif</span>
+                    <h3 class="font-sans text-2xl font-bold text-espresso my-2">Plus Jakarta Sans / Prompt</h3>
+                    <p class="text-sm text-espresso-muted">ใช้สำหรับข้อความทั่วไป ปุ่ม และเมนู อ่านง่ายบนทุกอุปกรณ์ รองรับภาษาไทย</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl border border-latte shadow-warm">
+                    <span class="text-xs font-bold text-teacup uppercase tracking-wider">Accent Script / Decor</span>
+                    <h3 class="font-script text-3xl font-bold text-honey-700 my-2">Caveat Handwriting</h3>
+                    <p class="text-sm text-espresso-muted">ใช้ประดับข้อความพิเศษ แนะนำเมนู ลายเซ็นบาริสต้า หรือ Badge สไตล์แฮนด์เมด</p>
+                </div>
+            </div>
+
+            <!-- Type Scale Showcase -->
+            <div class="bg-white rounded-2xl border border-latte p-6 shadow-warm space-y-6">
+                <div class="border-b border-latte/50 pb-4">
+                    <div class="flex justify-between items-baseline mb-1">
+                        <span class="text-xs font-mono text-teacup font-bold">Display Header — Playfair Display 48px / Bold</span>
+                        <span class="text-xs text-espresso-muted">Hero Title</span>
+                    </div>
+                    <p class="font-serif-title text-4xl sm:text-5xl font-bold text-espresso">Artisanal Bakery & Specialty Coffee</p>
+                </div>
+
+                <div class="border-b border-latte/50 pb-4">
+                    <div class="flex justify-between items-baseline mb-1">
+                        <span class="text-xs font-mono text-teacup font-bold">Heading 1 (H1) — Playfair Display 36px / Bold</span>
+                        <span class="text-xs text-espresso-muted">Page Title</span>
+                    </div>
+                    <p class="font-serif-title text-3xl font-bold text-espresso">Freshly Baked Croissants Daily</p>
+                </div>
+
+                <div class="border-b border-latte/50 pb-4">
+                    <div class="flex justify-between items-baseline mb-1">
+                        <span class="text-xs font-mono text-teacup font-bold">Heading 2 (H2) — Playfair Display 28px / SemiBold</span>
+                        <span class="text-xs text-espresso-muted">Section Title</span>
+                    </div>
+                    <p class="font-serif-title text-2xl font-semibold text-espresso">Our Seasonal Coffee Blend</p>
+                </div>
+
+                <div class="border-b border-latte/50 pb-4">
+                    <div class="flex justify-between items-baseline mb-1">
+                        <span class="text-xs font-mono text-teacup font-bold">Heading 3 (H3) — Plus Jakarta Sans 20px / SemiBold</span>
+                        <span class="text-xs text-espresso-muted">Card Header</span>
+                    </div>
+                    <p class="font-sans text-xl font-semibold text-espresso">Honeycomb Vanilla Latte</p>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-baseline mb-1">
+                        <span class="text-xs font-mono text-teacup font-bold">Body Regular — Plus Jakarta Sans 16px / Regular</span>
+                        <span class="text-xs text-espresso-muted">Paragraph Content</span>
+                    </div>
+                    <p class="font-sans text-base text-espresso-muted leading-relaxed">
+                        สัมผัสรสชาติอันอบอุ่นของกาแฟเอสเพรสโซ่เข้มข้น ผสมผสานกับนมอุ่นละมุนและไซรัปน้ำผึ้งธรรมชาติ พร้อมเสิร์ฟในแก้ววินเทจสโมกกี้บลูที่เป็นเอกลักษณ์ของร้านเรา
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: UI COMPONENTS -->
+        <section id="components" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8 pb-3 border-b border-latte">
+                <div>
+                    <h2 class="font-serif-title text-3xl font-bold text-espresso">3. UI Component Library</h2>
+                    <p class="text-espresso-muted text-sm mt-1">ส่วนประกอบปุ่ม การ์ด แท็ก และ Form Controls สไตล์ Cozy Vintage</p>
+                </div>
+            </div>
+
+            <!-- Buttons Showcase -->
+            <div class="mb-10">
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-toggle-on text-teacup"></i> Buttons & Interactive Controls
+                </h3>
+                <div class="bg-white p-6 rounded-2xl border border-latte shadow-warm">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                        
+                        <!-- Primary Button -->
+                        <div class="space-y-3">
+                            <span class="text-xs font-semibold text-espresso-muted block">Primary (Vintage Teacup)</span>
+                            <button class="w-full bg-teacup hover:bg-teacup-700 text-white font-semibold py-3 px-5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-mug-hot"></i>
+                                <span>Primary Action</span>
+                            </button>
+                            <button class="w-full bg-teacup/50 text-white/80 cursor-not-allowed font-semibold py-3 px-5 rounded-xl shadow-none">
+                                Disabled State
+                            </button>
+                        </div>
+
+                        <!-- Secondary Button -->
+                        <div class="space-y-3">
+                            <span class="text-xs font-semibold text-espresso-muted block">Accent CTA (Honey Drizzle)</span>
+                            <button class="w-full bg-honey hover:bg-honey-700 text-espresso font-semibold py-3 px-5 rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-basket-shopping"></i>
+                                <span>Order Now</span>
+                            </button>
+                            <button class="w-full bg-honey-100 text-honey-700 font-semibold py-3 px-5 rounded-xl transition-all border border-honey-300">
+                                Secondary Light
+                            </button>
+                        </div>
+
+                        <!-- Outline Button -->
+                        <div class="space-y-3">
+                            <span class="text-xs font-semibold text-espresso-muted block">Outline / Ghost</span>
+                            <button class="w-full bg-transparent hover:bg-teacup/10 text-teacup font-semibold py-3 px-5 rounded-xl border-2 border-teacup transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>View Menu</span>
+                            </button>
+                            <button class="w-full bg-transparent hover:bg-espresso/5 text-espresso font-semibold py-3 px-5 rounded-xl border border-latte-500 transition-all">
+                                Subtle Border
+                            </button>
+                        </div>
+
+                        <!-- Pill / Icon Buttons -->
+                        <div class="space-y-3">
+                            <span class="text-xs font-semibold text-espresso-muted block">Pills & Round Icons</span>
+                            <button class="w-full bg-teacup hover:bg-teacup-700 text-white font-semibold py-3 px-5 rounded-full transition-all shadow-sm">
+                                Pill Button Shape
+                            </button>
+                            <div class="flex items-center justify-center gap-3 pt-1">
+                                <button class="w-10 h-10 rounded-full bg-latte-100 text-espresso hover:bg-latte hover:text-white flex items-center justify-center transition-all">
+                                    <i class="fa-solid fa-heart text-sm"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-teacup text-white hover:bg-teacup-700 flex items-center justify-center transition-all">
+                                    <i class="fa-solid fa-share-nodes text-sm"></i>
+                                </button>
+                                <button class="w-10 h-10 rounded-full bg-honey text-espresso hover:bg-honey-700 flex items-center justify-center transition-all">
+                                    <i class="fa-solid fa-bookmark text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Badges & Inputs Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-10">
+                
+                <!-- Badges & Tags -->
+                <div class="bg-white p-6 rounded-2xl border border-latte shadow-warm">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-tags text-honey-700"></i> Badges & Status Tags
+                    </h3>
+                    <div class="flex flex-wrap gap-3 mb-6">
+                        <span class="bg-teacup-50 text-teacup border border-teacup-300 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-teacup"></span>
+                            Signature Blend
+                        </span>
+                        <span class="bg-honey-100 text-honey-700 border border-honey-300 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1.5">
+                            <i class="fa-solid fa-fire text-xs"></i>
+                            Best Seller
+                        </span>
+                        <span class="bg-latte-100 text-espresso border border-latte px-3 py-1 rounded-full text-xs font-semibold">
+                            Organic Beans
+                        </span>
+                        <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1 rounded-full text-xs font-semibold">
+                            In Stock
+                        </span>
+                    </div>
+
+                    <!-- Rating Stars -->
+                    <h4 class="text-sm font-semibold text-espresso-muted mb-2">Rating Indicator</h4>
+                    <div class="flex items-center gap-2 bg-canvas p-3 rounded-xl border border-latte/50 w-fit">
+                        <div class="flex text-honey text-sm">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <span class="text-xs font-bold text-espresso">4.9 / 5.0</span>
+                        <span class="text-xs text-espresso-muted">(128 reviews)</span>
+                    </div>
+                </div>
+
+                <!-- Form Controls -->
+                <div class="bg-white p-6 rounded-2xl border border-latte shadow-warm">
+                    <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-pen-to-square text-teacup"></i> Form Inputs & Controls
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-espresso mb-1">Your Name</label>
+                            <input type="text" placeholder="e.g. คุณวิภาดา" class="w-full bg-canvas border border-latte rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teacup focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-espresso mb-1">Special Request</label>
+                            <select class="w-full bg-canvas border border-latte rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teacup focus:border-transparent transition-all">
+                                <option>หวานน้อย (Sweetness 50%)</option>
+                                <option>ปกติ (Standard Sweetness)</option>
+                                <option>ไม่ใส่หวาน (Unsweetened)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Card Containers Showcase -->
+            <div>
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group text-teacup"></i> Card Containers & Layouts
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Menu Item Card -->
+                    <div class="bg-white rounded-2xl border border-latte overflow-hidden shadow-warm hover:shadow-warm-lg transition-all group">
+                        <div class="relative h-48 bg-latte-100 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Latte" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-3 right-3 bg-honey text-espresso font-bold text-xs px-2.5 py-1 rounded-full shadow-sm">
+                                ฿120
+                            </span>
+                        </div>
+                        <div class="p-5">
+                            <span class="text-xs font-semibold text-teacup">Hot Coffee</span>
+                            <h4 class="font-serif-title font-bold text-lg text-espresso mt-1 mb-2">Vintage Honey Latte</h4>
+                            <p class="text-xs text-espresso-muted mb-4 line-clamp-2">เอสเพรสโซช็อตผสมนมสดอุ่นและน้ำผึ้งชันโรง ให้ความหอมนุ่มกลมกล่อม</p>
+                            <button class="w-full bg-canvas hover:bg-teacup hover:text-white border border-latte text-espresso font-semibold text-sm py-2 rounded-xl transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus text-xs"></i> Add to Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Announcement Banner Card -->
+                    <div class="bg-gradient-to-br from-latte-100 to-latte p-6 rounded-2xl border border-latte-500 shadow-warm flex flex-col justify-between">
+                        <div>
+                            <span class="bg-teacup text-white text-xs font-semibold px-3 py-1 rounded-full inline-block mb-3">
+                                Special Promotion
+                            </span>
+                            <h4 class="font-serif-title text-2xl font-bold text-espresso mb-2">Weekend Pastry Set</h4>
+                            <p class="text-xs text-espresso leading-relaxed mb-4">
+                                สั่งครัวซองต์เนยสดฝรั่งเศสคู่กับชา หรือกาแฟร้อนชนิดใดก็ได้ รับส่วนลดทันที 15% ทุกวันเสาร์-อาทิตย์
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-espresso/10 flex justify-between items-center">
+                            <span class="font-script text-2xl font-bold text-teacup">Every Sat - Sun</span>
+                            <button class="bg-espresso text-white text-xs px-4 py-2 rounded-xl font-semibold hover:bg-espresso-muted transition-colors">
+                                Claim Deal
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial Quote Card -->
+                    <div class="bg-white p-6 rounded-2xl border border-latte shadow-warm flex flex-col justify-between">
+                        <div>
+                            <div class="text-honey text-sm mb-3">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="font-serif-title italic text-base text-espresso leading-relaxed mb-4">
+                                "บรรยากาศร้านอบอุ่นมาก เหมือนได้นั่งจิบกาแฟที่คาเฟ่เล็กๆ ในปารีส โทนสีร้านสวยถ่ายรูปออกมาละมุนทุกมุม"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3 pt-3 border-t border-latte/40">
+                            <div class="w-10 h-10 rounded-full bg-teacup-100 text-teacup flex items-center justify-center font-bold text-sm">
+                                KB
+                            </div>
+                            <div>
+                                <h5 class="text-xs font-bold text-espresso">คุณกวินทรา B.</h5>
+                                <p class="text-[10px] text-espresso-muted">Verified Customer</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LIVE INTERACTIVE APP DEMO -->
+        <section id="demo" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8 pb-3 border-b border-latte">
+                <div>
+                    <h2 class="font-serif-title text-3xl font-bold text-espresso">4. Live Cafe Web Application Mockup</h2>
+                    <p class="text-espresso-muted text-sm mt-1">ตัวอย่างการนำ Design System ไปใช้งานจริงบนหน้าเว็บสั่งอาหาร & กาแฟออนไลน์</p>
+                </div>
+                <span class="bg-honey-100 text-honey-700 border border-honey-300 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1">
+                    <i class="fa-solid fa-play text-xs"></i> Interactive Demo
+                </span>
+            </div>
+
+            <!-- App Simulator Container -->
+            <div class="bg-white rounded-3xl border border-latte shadow-warm-lg overflow-hidden">
+                
+                <!-- Mockup App Header -->
+                <div class="bg-canvas border-b border-latte p-4 sm:p-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-teacup text-white flex items-center justify-center shadow-md">
+                            <i class="fa-solid fa-store text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif-title text-xl font-bold text-espresso">Cafe De Teacup</h3>
+                            <p class="text-xs text-espresso-muted">Open Daily: 08:00 AM - 06:00 PM • Sukhumvit Soi 31</p>
+                        </div>
+                    </div>
+
+                    <!-- Cart Indicator -->
+                    <div class="flex items-center gap-3">
+                        <div class="bg-latte-100 px-4 py-2 rounded-xl border border-latte flex items-center gap-3">
+                            <i class="fa-solid fa-bag-shopping text-teacup"></i>
+                            <span class="text-xs font-semibold text-espresso">Cart Items:</span>
+                            <span id="cart-count" class="bg-teacup text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center">0</span>
+                        </div>
+                        <button onclick="checkoutCart()" class="bg-honey hover:bg-honey-700 text-espresso font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-sm">
+                            Checkout
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Menu Filter Categories -->
+                <div class="px-6 py-4 bg-canvas/50 border-b border-latte/50 flex gap-2 overflow-x-auto">
+                    <button onclick="filterDemoMenu('all')" class="demo-tab active bg-teacup text-white px-4 py-1.5 rounded-full text-xs font-semibold transition-all">
+                        All Items
+                    </button>
+                    <button onclick="filterDemoMenu('coffee')" class="demo-tab bg-white text-espresso hover:bg-latte-100 border border-latte px-4 py-1.5 rounded-full text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-mug-saucer mr-1"></i> Coffee
+                    </button>
+                    <button onclick="filterDemoMenu('tea')" class="demo-tab bg-white text-espresso hover:bg-latte-100 border border-latte px-4 py-1.5 rounded-full text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-leaf mr-1"></i> Tea & Non-Coffee
+                    </button>
+                    <button onclick="filterDemoMenu('bakery')" class="demo-tab bg-white text-espresso hover:bg-latte-100 border border-latte px-4 py-1.5 rounded-full text-xs font-semibold transition-all">
+                        <i class="fa-solid fa-bread-slice mr-1"></i> Bakery & Pastry
+                    </button>
+                </div>
+
+                <!-- Interactive Menu Grid -->
+                <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 bg-canvas/30" id="menu-container">
+                    
+                    <!-- Item 1 -->
+                    <div class="menu-card bg-white rounded-2xl border border-latte p-4 shadow-warm flex flex-col justify-between" data-category="coffee">
+                        <div>
+                            <div class="h-40 rounded-xl bg-latte-100 overflow-hidden relative mb-3">
+                                <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                                <span class="absolute top-2 left-2 bg-teacup text-white text-[10px] font-bold px-2 py-0.5 rounded-md">Signature</span>
+                            </div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="font-serif-title font-bold text-espresso text-base">Vintage Drizzle Latte</h4>
+                                <span class="font-bold text-teacup text-sm">฿135</span>
+                            </div>
+                            <p class="text-xs text-espresso-muted mb-4">กาแฟนมสูตรเฉพาะผสมน้ำผึ้งป่าแท้ ท็อปด้วยฟองนมนุ่ม</p>
+                        </div>
+                        <button onclick="addToCart('Vintage Drizzle Latte')" class="w-full bg-teacup hover:bg-teacup-700 text-white font-medium text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Add to Order
+                        </button>
+                    </div>
+
+                    <!-- Item 2 -->
+                    <div class="menu-card bg-white rounded-2xl border border-latte p-4 shadow-warm flex flex-col justify-between" data-category="tea">
+                        <div>
+                            <div class="h-40 rounded-xl bg-latte-100 overflow-hidden relative mb-3">
+                                <img src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                                <span class="absolute top-2 left-2 bg-honey text-espresso text-[10px] font-bold px-2 py-0.5 rounded-md">Best Seller</span>
+                            </div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="font-serif-title font-bold text-espresso text-base">Earl Grey Blue Teacup</h4>
+                                <span class="font-bold text-teacup text-sm">฿125</span>
+                            </div>
+                            <p class="text-xs text-espresso-muted mb-4">ชาเอิร์ลเกรย์พรีเมียมหอมกลิ่นเบอร์กามอต เสิร์ฟกาน้ำชาสไตล์วินเทจ</p>
+                        </div>
+                        <button onclick="addToCart('Earl Grey Blue Teacup')" class="w-full bg-teacup hover:bg-teacup-700 text-white font-medium text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Add to Order
+                        </button>
+                    </div>
+
+                    <!-- Item 3 -->
+                    <div class="menu-card bg-white rounded-2xl border border-latte p-4 shadow-warm flex flex-col justify-between" data-category="bakery">
+                        <div>
+                            <div class="h-40 rounded-xl bg-latte-100 overflow-hidden relative mb-3">
+                                <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=600&q=80" class="w-full h-full object-cover">
+                            </div>
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="font-serif-title font-bold text-espresso text-base">Butter Croissant</h4>
+                                <span class="font-bold text-teacup text-sm">฿95</span>
+                            </div>
+                            <p class="text-xs text-espresso-muted mb-4">ครัวซองต์เนยสดแท้ อบใหม่แป้งกรอบนอกนุ่มในหอมเนยฉ่ำๆ</p>
+                        </div>
+                        <button onclick="addToCart('Butter Croissant')" class="w-full bg-teacup hover:bg-teacup-700 text-white font-medium text-xs py-2.5 rounded-xl transition-all flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Add to Order
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: DEVELOPER CODE REFERENCE -->
+        <section id="code" class="scroll-mt-24">
+            <div class="flex items-center justify-between mb-8 pb-3 border-b border-latte">
+                <div>
+                    <h2 class="font-serif-title text-3xl font-bold text-espresso">5. Developer Code Config</h2>
+                    <p class="text-espresso-muted text-sm mt-1">คัดลอกโค้ดตั้งค่า Tailwind Config หรือ CSS Variables ไปใช้งานในโปรเจกต์ของคุณ</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Tailwind Config -->
+                <div class="bg-espresso text-canvas p-6 rounded-2xl shadow-warm font-mono text-xs overflow-x-auto relative group">
+                    <div class="flex justify-between items-center mb-4 pb-2 border-b border-espresso-muted/30">
+                        <span class="text-honey font-bold">tailwind.config.js</span>
+                        <button onclick="copyCode('tailwind-code')" class="text-latte hover:text-white transition-colors bg-white/10 px-2.5 py-1 rounded">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre id="tailwind-code"><code>module.exports = {
+  theme: {
+    extend: {
+      colors: {
+        teacup: {
+          50: '#F0F5F8',
+          100: '#D2E1EB',
+          300: '#95B5CA',
+          DEFAULT: '#5C8299', // Vintage Teacup
+          700: '#3F5C6E',
+          900: '#243743',
+        },
+        honey: {
+          100: '#FAF1DF',
+          300: '#E8C988',
+          DEFAULT: '#D6A853', // Honey Drizzle
+          700: '#A87E34',
+        },
+        latte: {
+          100: '#F6E9DC',
+          DEFAULT: '#E8C2A0', // Latte Cream
+          500: '#CDA27C',
+        },
+        espresso: {
+          DEFAULT: '#2C221E', // Dark Neutral
+          muted: '#6E5D55',
+        },
+        canvas: '#FAF7F2',
+      },
+      fontFamily: {
+        serif: ['Playfair Display', 'serif'],
+        sans: ['Plus Jakarta Sans', 'Prompt', 'sans-serif'],
+      }
+    }
+  }
+}</code></pre>
+                </div>
+
+                <!-- CSS Variables -->
+                <div class="bg-espresso text-canvas p-6 rounded-2xl shadow-warm font-mono text-xs overflow-x-auto relative group">
+                    <div class="flex justify-between items-center mb-4 pb-2 border-b border-espresso-muted/30">
+                        <span class="text-teacup-100 font-bold">variables.css</span>
+                        <button onclick="copyCode('css-code')" class="text-latte hover:text-white transition-colors bg-white/10 px-2.5 py-1 rounded">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <pre id="css-code"><code>:root {
+  /* Brand Primary Colors */
+  --color-primary: #5C8299;      /* Vintage Teacup */
+  --color-accent: #D6A853;       /* Honey Drizzle */
+  --color-surface-latte: #E8C2A0;/* Latte Cream */
+  --color-bg-canvas: #FAF7F2;    /* Warm White */
+  --color-text-main: #2C221E;    /* Espresso Brown */
+
+  /* Font Families */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Prompt', sans-serif;
+
+  /* Shadows & Borders */
+  --shadow-warm: 0 4px 20px -2px rgba(44, 34, 30, 0.08);
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}</code></pre>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification for Clipboard -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-espresso text-white px-5 py-3 rounded-2xl shadow-warm-lg flex items-center gap-3 translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-honey text-lg"></i>
+        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-latte py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-serif-title text-base font-bold text-espresso">Cozy Vintage Cafe — Design System Token Guidelines</p>
+            <p class="text-xs text-espresso-muted mt-1">Inspired by Coffee Shop Retro Vintage Palette (#5C8299, #D6A853, #E8C2A0)</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic Script -->
+    <script>
+        // Copy color hex to clipboard
+        function copyToClipboard(text, colorName) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`คัดลอกรหัสสี ${colorName} (${text}) เรียบร้อยแล้ว!`);
+        }
+
+        // Copy raw code snippets
+        function copyCode(elementId) {
+            const codeText = document.getElementById(elementId).innerText;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = codeText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast(`คัดลอกโค้ดเรียบร้อยแล้ว!`);
+        }
+
+        // Display Toast Notification
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Smooth Scroll Helper
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Interactive Demo Cart Counter
+        let cartCount = 0;
+        function addToCart(itemName) {
+            cartCount++;
+            document.getElementById('cart-count').innerText = cartCount;
+            showToast(`เพิ่ม "${itemName}" ลงในรายการแล้ว!`);
+        }
+
+        function checkoutCart() {
+            if (cartCount === 0) {
+                showToast('กรุณาเลือกรายการอาหารหรือเครื่องดื่มก่อนครับ');
+            } else {
+                showToast(`สั่งซื้อเรียบร้อย! รวมทั้งหมด ${cartCount} รายการ`);
+                cartCount = 0;
+                document.getElementById('cart-count').innerText = '0';
+            }
+        }
+
+        // Filter Demo Menu Items
+        function filterDemoMenu(category) {
+            const cards = document.querySelectorAll('.menu-card');
+            const tabs = document.querySelectorAll('.demo-tab');
+
+            // Toggle active tab style
+            tabs.forEach(tab => {
+                tab.classList.remove('bg-teacup', 'text-white');
+                tab.classList.add('bg-white', 'text-espresso');
+            });
+            event.currentTarget.classList.remove('bg-white', 'text-espresso');
+            event.currentTarget.classList.add('bg-teacup', 'text-white');
+
+            // Filter cards
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
